@@ -3,7 +3,7 @@ library(AnnotationDbi)
 library(GenomicRanges)
 library(dplyr)
 
-source("Non3nExonFinder_v1.0.R")
+source("Non3nExonFinder_v1.1.R")
 
 tx_ids_tia1 <- c(
   "NM_001351508.2", "NM_001351509.2", "NM_001351510.2", "NM_001351511.1",
@@ -167,7 +167,7 @@ raw_sets <- list(
   "All common exons" = raw_common$exon_key,
   "Common CDS-only exons" = raw_common$exon_key[raw_common$all_cds_only],
   "Common non-3n exons" = raw_common$exon_key[raw_common$all_cds_only & raw_common$all_non3n],
-  "High-confidence candidates" = raw_common$exon_key[
+  "Shared internal non-triplet CDS exons" = raw_common$exon_key[
     raw_common$all_cds_only & raw_common$all_non3n & raw_common$all_internal
   ]
 )
@@ -176,7 +176,7 @@ app_sets <- list(
   "All common exons" = tia1_res$common_all$exon_key,
   "Common CDS-only exons" = tia1_res$common_cds_only$exon_key,
   "Common non-3n exons" = tia1_res$common_non3n$exon_key,
-  "High-confidence candidates" = tia1_res$high_confidence$exon_key
+  "Shared internal non-triplet CDS exons" = tia1_res$high_confidence$exon_key
 )
 
 candidate_validation <- data.frame(

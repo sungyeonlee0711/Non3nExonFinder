@@ -6,8 +6,7 @@ Matrix products: default
 
 
 locale:
-[1] LC_COLLATE=Korean_Korea.utf8  LC_CTYPE=Korean_Korea.utf8    LC_MONETARY=Korean_Korea.utf8 LC_NUMERIC=C                 
-[5] LC_TIME=Korean_Korea.utf8    
+[1] LC_COLLATE=Korean_Korea.utf8  LC_CTYPE=Korean_Korea.utf8    LC_MONETARY=Korean_Korea.utf8 LC_NUMERIC=C                  LC_TIME=Korean_Korea.utf8    
 
 time zone: Asia/Seoul
 tzcode source: internal
@@ -16,37 +15,32 @@ attached base packages:
 [1] stats4    stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
- [1] DT_0.34.0              shiny_1.12.0           patchwork_1.3.0        ggplot2_4.0.1          dplyr_1.1.4           
- [6] GenomicFeatures_1.54.4 AnnotationDbi_1.64.1   Biobase_2.62.0         GenomicRanges_1.54.1   GenomeInfoDb_1.38.8   
-[11] IRanges_2.36.0         S4Vectors_0.40.2       BiocGenerics_0.48.1   
+ [1] DT_0.34.0              shiny_1.12.0           dplyr_1.1.4            GenomicFeatures_1.54.4 AnnotationDbi_1.64.1   Biobase_2.62.0        
+ [7] GenomicRanges_1.54.1   GenomeInfoDb_1.38.8    IRanges_2.36.0         S4Vectors_0.40.2       BiocGenerics_0.48.1   
 
 loaded via a namespace (and not attached):
-  [1] DBI_1.2.3                   bitops_1.0-9                biomaRt_2.58.2              rlang_1.1.4                
-  [5] magrittr_2.0.3              clue_0.3-66                 GetoptLong_1.1.0            otel_0.2.0                 
-  [9] matrixStats_1.5.0           compiler_4.3.3              RSQLite_2.3.7               systemfonts_1.3.1          
- [13] png_0.1-8                   vctrs_0.6.5                 stringr_1.5.1               shape_1.4.6.1              
- [17] pkgconfig_2.0.3             crayon_1.5.3                fastmap_1.2.0               dbplyr_2.5.0               
- [21] XVector_0.42.0              fontawesome_0.5.3           labeling_0.4.3              Rsamtools_2.18.0           
- [25] promises_1.5.0              tzdb_0.5.0                  decoupleR_2.19.0            ragg_1.3.3                 
- [29] purrr_1.0.2                 bit_4.5.0                   zlibbioc_1.48.2             cachem_1.1.0               
- [33] jsonlite_1.8.9              progress_1.2.3              blob_1.2.4                  later_1.3.2                
- [37] DelayedArray_0.28.0         BiocParallel_1.36.0         cluster_2.1.8.1             parallel_4.3.3             
- [41] prettyunits_1.2.0           R6_2.6.1                    bslib_0.9.0                 stringi_1.8.4              
- [45] RColorBrewer_1.1-3          rtracklayer_1.62.0          parallelly_1.45.1           jquerylib_0.1.4            
- [49] Rcpp_1.0.13                 SummarizedExperiment_1.32.0 iterators_1.0.14            readr_2.1.5                
- [53] httpuv_1.6.15               Matrix_1.6-5                tidyselect_1.2.1            rstudioapi_0.17.1          
- [57] abind_1.4-8                 yaml_2.3.12                 ggtext_0.1.2                doParallel_1.0.17          
- [61] codetools_0.2-20            curl_7.0.0                  lattice_0.22-6              tibble_3.2.1               
- [65] withr_3.0.2                 KEGGREST_1.42.0             S7_0.2.1                    BiocFileCache_2.10.2       
- [69] xml2_1.3.6                  circlize_0.4.17             Biostrings_2.70.3           pillar_1.10.2              
- [73] BiocManager_1.30.27         filelock_1.0.3              MatrixGenerics_1.14.0       rsconnect_1.5.0            
- [77] foreach_1.5.2               generics_0.1.4              RCurl_1.98-1.17             hms_1.1.3                  
- [81] scales_1.4.0                xtable_1.8-4                glue_1.7.0                  tools_4.3.3                
- [85] BiocIO_1.12.0               GenomicAlignments_1.38.2    pbdZMQ_0.3-14               XML_3.99-0.20              
- [89] grid_4.3.3                  tidyr_1.3.1                 crosstalk_1.2.1             colorspace_2.1-2           
- [93] GenomeInfoDbData_1.2.11     restfulr_0.0.16             cli_3.6.3                   rappdirs_0.3.3             
- [97] textshaping_1.0.4           S4Arrays_1.2.1              ComplexHeatmap_2.18.0       gtable_0.3.6               
-[101] sass_0.4.9                  digest_0.6.37               SparseArray_1.2.4           htmlwidgets_1.6.4          
-[105] rjson_0.2.23                farver_2.1.2                memoise_2.0.1               htmltools_0.5.8.1          
-[109] lifecycle_1.0.4             httr_1.4.7                  GlobalOptions_0.1.3         mime_0.13                  
-[113] gridtext_0.1.5              bit64_4.5.2                
+  [1] RColorBrewer_1.1-3          rstudioapi_0.17.1           jsonlite_1.8.9              shape_1.4.6.1               magrittr_2.0.3             
+  [6] farver_2.1.2                GlobalOptions_0.1.3         BiocIO_1.12.0               zlibbioc_1.48.2             vctrs_0.6.5                
+ [11] memoise_2.0.1               Rsamtools_2.18.0            RCurl_1.98-1.17             askpass_1.2.1               htmltools_0.5.8.1          
+ [16] S4Arrays_1.2.1              progress_1.2.3              curl_7.0.0                  decoupleR_2.19.0            SparseArray_1.2.4          
+ [21] sass_0.4.9                  parallelly_1.45.1           bslib_0.9.0                 fontawesome_0.5.3           htmlwidgets_1.6.4          
+ [26] plotly_4.11.0               cachem_1.1.0                GenomicAlignments_1.38.2    mime_0.13                   lifecycle_1.0.4            
+ [31] iterators_1.0.14            pkgconfig_2.0.3             Matrix_1.6-5                R6_2.6.1                    fastmap_1.2.0              
+ [36] GenomeInfoDbData_1.2.11     MatrixGenerics_1.14.0       clue_0.3-66                 digest_0.6.37               colorspace_2.1-2           
+ [41] ggnewscale_0.5.2            crosstalk_1.2.1             RSQLite_2.3.7               filelock_1.0.3              httr_1.4.7                 
+ [46] abind_1.4-8                 compiler_4.3.3              bit64_4.5.2                 withr_3.0.2                 doParallel_1.0.17          
+ [51] S7_0.2.1                    BiocParallel_1.36.0         DBI_1.2.3                   biomaRt_2.58.2              openssl_2.3.4              
+ [56] rappdirs_0.3.3              DelayedArray_0.28.0         rjson_0.2.23                tools_4.3.3                 otel_0.2.0                 
+ [61] httpuv_1.6.15               glue_1.7.0                  restfulr_0.0.16             promises_1.5.0              gridtext_0.1.5             
+ [66] grid_4.3.3                  rsconnect_1.5.0             pbdZMQ_0.3-14               cluster_2.1.8.1             generics_0.1.4             
+ [71] gtable_0.3.6                tzdb_0.5.0                  tidyr_1.3.1                 data.table_1.17.8           hms_1.1.3                  
+ [76] xml2_1.3.6                  XVector_0.42.0              foreach_1.5.2               pillar_1.10.2               stringr_1.5.1              
+ [81] later_1.3.2                 circlize_0.4.17             ggtext_0.1.2                BiocFileCache_2.10.2        lattice_0.22-6             
+ [86] renv_1.1.5                  rtracklayer_1.62.0          bit_4.5.0                   tidyselect_1.2.1            ComplexHeatmap_2.18.0      
+ [91] Biostrings_2.70.3           SummarizedExperiment_1.32.0 matrixStats_1.5.0           KEGGgraph_1.62.0            stringi_1.8.4              
+ [96] lazyeval_0.2.2              yaml_2.3.12                 codetools_0.2-20            tibble_3.2.1                Rgraphviz_2.46.0           
+[101] BiocManager_1.30.27         graph_1.80.0                cli_3.6.3                   xtable_1.8-4                jquerylib_0.1.4            
+[106] Rcpp_1.0.13                 dbplyr_2.5.0                gprofiler2_0.2.4            png_0.1-8                   XML_3.99-0.20              
+[111] parallel_4.3.3              ggplot2_4.0.1               readr_2.1.5                 blob_1.2.4                  prettyunits_1.2.0          
+[116] bitops_1.0-9                viridisLite_0.4.2           scales_1.4.0                purrr_1.0.2                 crayon_1.5.3               
+[121] GetoptLong_1.1.0            rlang_1.1.4                 cowplot_1.2.0               KEGGREST_1.42.0            

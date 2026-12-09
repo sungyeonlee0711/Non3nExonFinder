@@ -1,4 +1,4 @@
-"species","gene","n_transcripts","n_exon_instances","n_common","n_cds_only","n_non3n","n_high_confidence","n_exon_mismatches","n_candidate_mismatches","validation_passed"
+"species","gene","n_transcripts","n_exon_instances","n_common","n_cds_only","n_non3n","n_shared_internal_non3n_cds_exons","n_exon_mismatches","n_candidate_mismatches","validation_passed"
 "Human","ACADSB",2,21,10,6,1,1,0,0,TRUE
 "Human","ADH4",3,29,8,7,5,5,0,0,TRUE
 "Human","APLP2",30,486,3,2,2,2,0,0,TRUE

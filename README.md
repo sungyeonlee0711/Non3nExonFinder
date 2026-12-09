@@ -1,24 +1,27 @@
 # Non3nExonFinder
 
-Non3nExonFinder is an R/Shiny tool for identifying shared non-triplet coding exons across user-selected human or mouse NCBI RefSeq protein-coding transcripts.
+**Current version: v1.1**
 
-The tool compares exon and CDS annotations across selected transcripts and identifies shared CDS-only exons with coding lengths not divisible by three.
+Non3nExonFinder is an R/Shiny tool for identifying shared non-triplet coding exons across user-selected human or mouse NCBI RefSeq protein-coding transcripts.
 
 ## Features
 
-- Human and mouse RefSeq NM_ transcripts
+- Human and mouse RefSeq NM_ transcript support
 - Transcript-specific exon/CDS annotation
 - Exact shared exon-boundary detection
 - CDS/UTR classification
 - Coding-length modulo-three analysis
 - Internal-exon filtering
 - Same-gene NM_ transcript retrieval
-- Interactive Shiny interface
-- CSV export
+- Interactive Shiny interface and CSV export
+
+## Web application
+
+https://sungyeonlee0711.shinyapps.io/Non3nExonFinder/
 
 ## Requirements
 
-R 4.3.3
+R 4.3.3 (development and validation environment)
 
 Required packages:
 
@@ -28,83 +31,78 @@ Required packages:
 - dplyr
 - DT
 
-Additional packages used for validation:
+Additional packages for validation:
 
 - GenomicRanges
 - IRanges
 
 ## Annotation
 
-Human:
-- GRCh38.p14
-- NCBI accession: GCF_000001405.40
-
-Mouse:
-- GRCm39
-- NCBI accession: GCF_000001635.27
+| Species | Genome assembly | NCBI accession |
+|---|---|---|
+| Human | GRCh38.p14 | GCF_000001405.40 |
+| Mouse | GRCm39 | GCF_000001635.27 |
 
 The program uses local RefSeq-derived TxDb databases:
 
-- txdb_human.sqlite
-- txdb_mouse.sqlite
+- `txdb_human.sqlite`
+- `txdb_mouse.sqlite`
 
-The TxDb files can be generated using `build_TxDb.R`.
-
-The original RefSeq GTF files are not included in this repository.
+The TxDb databases can be generated using `build_TxDb.R`. The original RefSeq GTF files must be obtained separately from NCBI.
 
 ## Usage
 
-Place the TxDb files in the same directory as `Non3nExonFinder_v1.0.R` and run:
+Place the TxDb files in the same directory as `Non3nExonFinder_v1.1.R`, set the R working directory accordingly, and run:
 
-source("Non3nExonFinder_v1.0.R")
+```r
+app <- source("Non3nExonFinder_v1.1.R")$value
+shiny::runApp(app)
+```
 
 Enter one or more RefSeq NM_ transcript accessions in the Shiny interface and run the analysis.
 
 ## Candidate definition
 
-High-confidence candidates are shared exons that:
+Shared internal non-triplet CDS exons satisfy the following criteria across all analyzed transcripts:
 
-1. have identical genomic boundaries across all selected transcripts;
-2. are CDS-only in all selected transcripts;
-3. have coding lengths not divisible by three in all selected transcripts; and
-4. are internal exons in all selected transcripts.
+1. Identical genomic boundaries and strand.
+2. CDS-only classification.
+3. Coding length not divisible by three.
+4. Internal-exon status.
 
-Non3nExonFinder is intended for upstream exon prioritization. Functional consequences of exon deletion should be evaluated separately.
+Non3nExonFinder is an upstream annotation utility and does not predict NMD or functional knockout outcomes.
 
 ## Validation
 
-Independent validation was performed using the original NCBI RefSeq GTF annotations.
+Independent computational validation against the original NCBI RefSeq GTF annotations showed complete concordance across 80 genes (40 human and 40 mouse), 456 transcripts, and 6,848 transcript-specific exon instances.
 
-Validation scripts are provided in the `validation` directory:
+Validation scripts and output files are provided in the `validation`, `results`, and `results_LARGE` directories.
 
-- `validation/TIA1_independent_validation.R`
-- `validation/large_scale_validation_and_benchmark.R`
-
-The large-scale validation included 40 human and 40 mouse genes, comprising 456 transcripts and 6,848 transcript-specific exon instances.
-
-Random seeds:
-
-- Human: 260921
-- Mouse: 260922
-
-No discrepancies were detected between Non3nExonFinder and the independently reconstructed annotations or candidate sets.
-
-Validation output files are provided in the `results` and `results_LARGE` directories.
-
+All validation analyses were repeated using v1.1, confirming identical annotation and candidate-selection results.
 
 ## Repository contents
 
 ```text
 Non3nExonFinder/
-├── Non3nExonFinder_v1.0.R
+├── Non3nExonFinder_v1.1.R
 ├── build_TxDb.R
 ├── validation/
 ├── results/
 └── results_LARGE/
 ```
 
+## Version history
+
+**v1.1**
+
+- Updated candidate terminology to "Shared internal non-triplet CDS exons".
+- Clarified the scope and limitations of the tool.
+- Retained the existing candidate-selection criteria.
+
+**v1.0**
+
+- Initial public release.
+
 ## Citation
 
-Lee S-Y, Lee J-H. Non3nExonFinder: transcript-aware identification of shared non-triplet coding exons.
-
-Citation information will be updated after publication.
+Lee S-Y, Lee J-H. (2026). Non3nExonFinder: transcript-aware identification of shared non-triplet coding exons. *bioRxiv*. https://doi.org/10.64898/2026.09.22.753378

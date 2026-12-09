@@ -3,7 +3,7 @@ library(AnnotationDbi)
 library(IRanges)
 library(dplyr)
 
-source("Non3nExonFinder_v1.0.R")
+source("Non3nExonFinder_v1.1.R")
 
 HUMAN_TXDB <- "txdb_human.sqlite"
 MOUSE_TXDB <- "txdb_mouse.sqlite"
@@ -99,7 +99,7 @@ run_app_batch <- function(selected_genes, tx_map, txdb, species) {
       res$common_all %>% transmute(exon_key, stage = "All common exons"),
       res$common_cds_only %>% transmute(exon_key, stage = "Common CDS-only"),
       res$common_non3n %>% transmute(exon_key, stage = "Common non-3n"),
-      res$high_confidence %>% transmute(exon_key, stage = "High-confidence")
+      res$high_confidence %>% transmute(exon_key, stage = "Shared internal non-triplet CDS exons")
     ) %>%
       mutate(species = species, gene = gene_i)
 
@@ -109,7 +109,7 @@ run_app_batch <- function(selected_genes, tx_map, txdb, species) {
       n_common = nrow(res$common_all),
       n_cds_only = nrow(res$common_cds_only),
       n_non3n = nrow(res$common_non3n),
-      n_high_confidence = nrow(res$high_confidence)
+      n_shared_internal_non3n_cds_exons = nrow(res$high_confidence)
     )
   }
 
@@ -281,7 +281,7 @@ build_raw_candidates <- function(raw_exons, selected_genes, species) {
       common %>% transmute(exon_key, stage = "All common exons"),
       common %>% filter(all_cds_only) %>% transmute(exon_key, stage = "Common CDS-only"),
       common %>% filter(all_cds_only, all_non3n) %>% transmute(exon_key, stage = "Common non-3n"),
-      common %>% filter(all_cds_only, all_non3n, all_internal) %>% transmute(exon_key, stage = "High-confidence")
+      common %>% filter(all_cds_only, all_non3n, all_internal) %>% transmute(exon_key, stage = "Shared internal non-triplet CDS exons")
     ) %>%
       mutate(species = species, gene = gene_i)
   }
@@ -332,7 +332,7 @@ exon_validation <- full_join(raw_compare, app_compare, by = c("species", "gene",
 
 # Compare candidate sets gene by gene
 compare_candidate_sets <- function(selected_genes, raw_candidates, app_candidates, species) {
-  stages <- c("All common exons", "Common CDS-only", "Common non-3n", "High-confidence")
+  stages <- c("All common exons", "Common CDS-only", "Common non-3n", "Shared internal non-triplet CDS exons")
   out <- list()
   k <- 0L
 
