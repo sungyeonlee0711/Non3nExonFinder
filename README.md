@@ -80,6 +80,10 @@ Validation scripts and output files are provided in the `validation`, `results`,
 
 All validation analyses were repeated using v1.1, confirming identical annotation and candidate-selection results.
 
+## Genome-wide analysis
+
+The genomewide/ directory contains the R script and supporting datasets for the genome-wide analysis of human and mouse RefSeq transcripts presented in Figure 4 of the manuscript.
+
 ## Repository contents
 
 ```text
@@ -88,7 +92,9 @@ Non3nExonFinder/
 ├── build_TxDb.R
 ├── validation/
 ├── results/
-└── results_LARGE/
+├── results_LARGE/
+└── genomewide/
+
 ```
 
 ## Version history
