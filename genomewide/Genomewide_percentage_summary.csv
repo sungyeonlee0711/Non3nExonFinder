@@ -1,0 +1,33 @@
+species,panel,metric,unit,numerator,denominator,percent
+Human,4A,All common exons,gene,11253,11727,95.9580455359427
+Mouse,4A,All common exons,gene,8878,9109,97.4640465473707
+Human,4A,Common CDS-only,gene,9652,11727,82.3057900571331
+Mouse,4A,Common CDS-only,gene,7735,9109,84.9160171259194
+Human,4A,Common non-triplet CDS-only,gene,8722,11727,74.3753730706916
+Mouse,4A,Common non-triplet CDS-only,gene,7072,9109,77.6375013722692
+Human,4A,Shared internal non-triplet CDS,gene,8720,11727,74.3583184105057
+Mouse,4A,Shared internal non-triplet CDS,gene,7070,9109,77.61554506532
+Human,4C,All retained,gene,3837,10080,38.0654761904762
+Mouse,4C,All retained,gene,3559,7852,45.3260315843097
+Human,4C,Partially retained,gene,4834,10080,47.9563492063492
+Mouse,4C,Partially retained,gene,3500,7852,44.5746306673459
+Human,4C,None retained,gene,1409,10080,13.9781746031746
+Mouse,4C,None retained,gene,793,7852,10.0993377483444
+Human,4C,Any candidate loss,gene,6243,10080,61.9345238095238
+Mouse,4C,Any candidate loss,gene,4293,7852,54.6739684156903
+Human,4C,Pooled candidate loss,gene/exon key,19086,65163,29.2896275493762
+Mouse,4C,Pooled candidate loss,gene/exon key,11808,49621,23.7963765341287
+Human,4D,Alternative boundary only,gene/exon key,3158,19086,16.5461594886304
+Human,4D,Both boundary patterns,gene/exon key,960,19086,5.0298648223829
+Human,4D,No exonic overlap only,gene/exon key,11394,19086,59.698208110657
+Human,4D,Not CDS-only,gene/exon key,3573,19086,18.7205281358064
+Human,4D,Not internal,gene/exon key,1,19086,0.00523944252331552
+Mouse,4D,Alternative boundary only,gene/exon key,2367,11808,20.0457317073171
+Mouse,4D,Both boundary patterns,gene/exon key,484,11808,4.09891598915989
+Mouse,4D,No exonic overlap only,gene/exon key,6443,11808,54.564701897019
+Mouse,4D,Not CDS-only,gene/exon key,2514,11808,21.2906504065041
+Mouse,4D,Not internal,gene/exon key,0,11808,0
+Human,4A QC,Internal-filter exclusion,gene/exon key,6,46324,0.0129522493739746
+Mouse,4A QC,Internal-filter exclusion,gene/exon key,15,37871,0.0396081434342901
+Human,4A QC,All candidates lost after internal filter,gene,2,11727,0.0170546601858958
+Mouse,4A QC,All candidates lost after internal filter,gene,2,9109,0.0219563069491712
